@@ -1,6 +1,6 @@
 The template currently does not compile the Volume as a whole, automatically. The table of contents needs to be generated manually, individual contributions need to be given the right page numbers, and PDFs of the individual contributions (+ paratext and front matter) need to be merged into a single PDF.
 
-To edit the ToC and add the right page numbers to each of the essays, follow the following steps.
+To edit the ToC, add the right page numbers to each of the essays, and generate the volume's full PDF, follow the following steps.
 
 ### Replace dummy text in the table of contents
 In [`toc.tex`](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/main/toc.tex):
@@ -10,7 +10,7 @@ In [`toc.tex`](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/main
 
 ### Generate the right page numbers in each contribution
 Going through the contributions one by one (from the Editors' Preface to the last essay), add the correct page number to each `main.tex` file:
-1. Add `\setcounter{page}{}` right under `\begin{document}`, and the contribution's starting page number in that functions {curly brackets}. E.g., when a contribution starts on p3, write: `\setcounter{page}{3}`
+1. Add `\setcounter{page}{}` right under `\begin{document}`, and write the contribution's starting page number in that function's {curly brackets}. E.g., when a contribution starts on p3, write: `\setcounter{page}{3}`
 2. Check the contribution's last page number (`n`). 
    * **IF** the last page number is an **even** number, the next contribution will start at `n+1`
    * **IF** the last page number is an **uneven** number, add a blank page (see below). The next contribution will start at `n+2`
