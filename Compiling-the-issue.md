@@ -2,13 +2,13 @@ The template currently does not compile the Volume as a whole, automatically. Th
 
 To edit the ToC and add the right page numbers to each of the essays, follow the following steps.
 
-### 1. Replace dummy text in the table of contents
+### Replace dummy text in the table of contents
 In [`toc.tex`](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/main/toc.tex):
 1. replace the [generic introduction information](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L21) with the actual title of the Volume's introduction 
 2. replace the [dummy title and author information](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L29-L44) with the relevant information for the Volume's contributions (adding more if necessary)
 3. Using `\\`, add line breaks wherever necessary (titles and authors)
 
-### 2. Generate the right page numbers in each contribution
+### Generate the right page numbers in each contribution
 Going through the contributions one by one (from the Editors' Preface to the last essay), add the correct page number to each `main.tex` file:
 1. Add `\setcounter{page}{n}` right under `\begin{document}`, where `n` represents the contribution's starting page number. E.g., when a contribution starts on p3, write: `\setcounter{page}{3}`
 2. Check the contribution's last page number. 
