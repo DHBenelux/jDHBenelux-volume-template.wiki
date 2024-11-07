@@ -10,8 +10,8 @@ In [`toc.tex`](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/main
 
 ### Generate the right page numbers in each contribution
 Going through the contributions one by one (from the Editors' Preface to the last essay), add the correct page number to each `main.tex` file:
-1. Add `\setcounter{page}{n}` right under `\begin{document}`, where `n` represents the contribution's starting page number. E.g., when a contribution starts on p3, write: `\setcounter{page}{3}`
-2. Check the contribution's last page number. 
+1. Add `\setcounter{page}{}` right under `\begin{document}`, and the contribution's starting page number in that functions {curly brackets}. E.g., when a contribution starts on p3, write: `\setcounter{page}{3}`
+2. Check the contribution's last page number (`n`). 
    * **IF** the last page number is an **even** number, the next contribution will start at `n+1`
    * **IF** the last page number is an **uneven** number, add a blank page (see below). The next contribution will start at `n+2`
 3. Move on to the next contribution, and restart at step 1.
