@@ -31,6 +31,8 @@ Next (or: in between editing individual contributions in the previous step), add
 
 For example: in the template, `MyCmd{1}` in [line 18](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L18) contains the page number for the preface referenced [in line 19](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L19)
 
+**Note** that after the Table of Contents proper, the `toc.tex` file creates pages for every item listed in the ToC itself. This is perfectly normal, and exactly what the `toc.tex` file is supposed to do. What we're doing in the `\begin{document}` ([from line 18 down](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L18-L44)) is using \section{} to create a page for every contribution that needs to be referenced in the Table of Contents, and giving that `\section{}’ a pagenumber with `\MyCmd{}`. And that’s then what `\tableofcontents` uses ([line 9](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L9)) to generate the ToC itself. Of course: we don't need those extra pages in our volume, so they can be left out when marging the PDF (see below).
+
 ### Merge the PDFs
 When everything is done (all contributions copy edited; all front mater and other paratext completed; all page numbers and blank pages added), compile each individual document, and download the PDF. This is (in that order):
 
@@ -46,3 +48,5 @@ Then, merge all PDF files. You can probably find dedicated software for this, bu
 3. Select all thumbnails of that next document, and drag them to the (bottom of the) thumbnail section of the first document
 4. Repeat steps 2-3 until all documents are processed
 5. Save the first document.
+
+When you reach the Table of Contents, be sure to **only** include the Table of Contents pages, and **not** the rest of the PDF's pages for the `\section{}`s. If you are using the Mac method above, you can **just select the relevant thumbnails** and drag those into the 'volume' document.
