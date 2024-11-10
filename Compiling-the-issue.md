@@ -2,11 +2,14 @@ The template currently does not compile the Volume as a whole, automatically. Th
 
 To edit the ToC, add the right page numbers to each of the essays, and generate the volume's full PDF, follow the following steps.
 
-### Replace dummy text in the table of contents
+### Update the Table of Contents
 In [`toc.tex`](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/main/toc.tex):
 1. replace the [generic introduction information](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L21) with the actual title of the Volume's introduction 
 2. replace the [dummy title and author information](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L29-L44) with the relevant information for the Volume's contributions (adding more if necessary)
 3. Using `\\`, add line breaks wherever necessary (titles and authors)
+4. If the Table of Contents itself (i.e., everything **before** the empty `\section{}` pages described in the Note below) has an **even** number of pages, add a blank page by [uncommenting lines 15-18](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/2da0936e844ab3aadb16520f540ddbbcd0ec9f8b/toc.tex#L15-L18). This ensures that every new paper starts on a recto page (given that the volume's cover page is considered a recto).
+
+**Note** that after the Table of Contents proper, the `toc.tex` file creates pages for every item listed in the ToC itself. This is perfectly normal, and exactly what the `toc.tex` file is supposed to do. What we're doing in the `\begin{document}` ([from line 18 down](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L18-L44)) is using `\section{}` to create a page for every contribution that needs to be referenced in the Table of Contents, and giving that `\section{}` a pagenumber with `\MyCmd{}`. And that’s then what `\tableofcontents` uses ([line 9](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L9)) to generate the ToC itself. Of course: we don't need those extra pages in our volume, so they can be left out when marging the PDF (see below).
 
 ### Generate the right page numbers in each contribution
 Going through the contributions one by one (from the Editors' Preface to the last essay), add the correct page number to each `main.tex` file:
@@ -30,8 +33,6 @@ For contributions that end in an uneven number, add an extra, blank page by past
 Next (or: in between editing individual contributions in the previous step), add the relevant page numbers to the [`toc.tex`](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/main/toc.tex) by replacing the number in the relevant `\MyCmd{}` command. This is the `MyCmd{}` that occurs right **before** the contribution's `\section{}`. 
 
 For example: in the template, `MyCmd{1}` in [line 18](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L18) contains the page number for the preface referenced [in line 19](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L19)
-
-**Note** that after the Table of Contents proper, the `toc.tex` file creates pages for every item listed in the ToC itself. This is perfectly normal, and exactly what the `toc.tex` file is supposed to do. What we're doing in the `\begin{document}` ([from line 18 down](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L18-L44)) is using `\section{}` to create a page for every contribution that needs to be referenced in the Table of Contents, and giving that `\section{}` a pagenumber with `\MyCmd{}`. And that’s then what `\tableofcontents` uses ([line 9](https://github.com/DHBenelux/jDHBenelux-volume-template/blob/60b0e9a2819cb1d16589b35bf6ad42518062e29b/toc.tex#L9)) to generate the ToC itself. Of course: we don't need those extra pages in our volume, so they can be left out when marging the PDF (see below).
 
 ### Merge the PDFs
 When everything is done (all contributions copy edited; all front mater and other paratext completed; all page numbers and blank pages added), compile each individual document, and download the PDF. This is (in that order):
